@@ -12,7 +12,9 @@ const (
 	popupWidth     = "100%"
 	popupHeight    = "100%"
 	minTmuxVersion = 3.2
-	DefaultBindKey = "m"
+	// tmux 3.8 defaults popup-style to an opaque themedarkgrey and parses `-s` on top of it (where `default` just resets to that base); only 3.8's `terminal` colour yields the terminal background, and it is unknown before 3.8.
+	popupStyleMinVersion = 3.8
+	DefaultBindKey       = "m"
 
 	// keybindMarker tags lines we own so we can replace them idempotently.
 	keybindMarker = "# tmux-peeker popup keybinding"
@@ -48,20 +50,23 @@ func OpenPopup(args ...string) error {
 	}
 
 	origin := currentSessionName()
-	cmd := exec.Command("tmux", popupCommandArgs(executablePath, origin, args...)...)
+	cmd := exec.Command("tmux", popupCommandArgs(executablePath, origin, version, args...)...)
 	cmd.Stdin = os.Stdin
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 	return cmd.Run()
 }
 
-func popupCommandArgs(executablePath, origin string, args ...string) []string {
+func popupCommandArgs(executablePath, origin string, version float64, args ...string) []string {
 	popupArgs := []string{
 		"display-popup",
 		"-B",
 		"-E",
 		"-w", popupWidth,
 		"-h", popupHeight,
+	}
+	if version >= popupStyleMinVersion {
+		popupArgs = append(popupArgs, "-s", "bg=terminal")
 	}
 	if origin != "" {
 		popupArgs = append(popupArgs, "-e", originSessionEnv+"="+origin)

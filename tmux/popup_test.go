@@ -8,10 +8,18 @@ import (
 )
 
 func TestPopupCommandArgsCarryResolvedOriginSession(t *testing.T) {
-	got := strings.Join(popupCommandArgs("/bin/tmux-peeker", "work", "--theme", "default"), " ")
-	want := "display-popup -B -E -w 100% -h 100% -e TMUX_PEEKER_ORIGIN_SESSION=work /bin/tmux-peeker --theme default"
-	if got != want {
-		t.Errorf("popup args = %q, want %q", got, want)
+	tests := []struct {
+		version float64
+		want    string
+	}{
+		{version: 3.8, want: "display-popup -B -E -w 100% -h 100% -s bg=terminal -e TMUX_PEEKER_ORIGIN_SESSION=work /bin/tmux-peeker --theme default"},
+		{version: 3.7, want: "display-popup -B -E -w 100% -h 100% -e TMUX_PEEKER_ORIGIN_SESSION=work /bin/tmux-peeker --theme default"},
+	}
+	for _, tt := range tests {
+		got := strings.Join(popupCommandArgs("/bin/tmux-peeker", "work", tt.version, "--theme", "default"), " ")
+		if got != tt.want {
+			t.Errorf("popup args (tmux %.1f) = %q, want %q", tt.version, got, tt.want)
+		}
 	}
 }
 
@@ -24,42 +32,55 @@ func TestPopupBindLineExpandsOriginBeforeLaunchingPopup(t *testing.T) {
 }
 
 func TestOpenPopupPassesResolvedOriginToChild(t *testing.T) {
-	dir := t.TempDir()
-	argsPath := filepath.Join(dir, "args")
-	fakeTmux := filepath.Join(dir, "tmux")
-	script := `#!/bin/sh
-if [ "$1" = "-V" ]; then
-	printf 'tmux 3.4\n'
-	exit 0
-fi
-printf '%s\n' "$@" > "$TMUX_PEEKER_TEST_ARGS"
-`
-	if err := os.WriteFile(fakeTmux, []byte(script), 0o755); err != nil {
-		t.Fatal(err)
-	}
-	t.Setenv("PATH", dir+string(os.PathListSeparator)+os.Getenv("PATH"))
-	t.Setenv("TMUX", filepath.Join(dir, "socket")+",1,0")
-	t.Setenv(originSessionEnv, "work")
-	t.Setenv("TMUX_PEEKER_TEST_ARGS", argsPath)
-
-	if err := OpenPopup("--theme", "default"); err != nil {
-		t.Fatalf("OpenPopup() error = %v", err)
-	}
-	data, err := os.ReadFile(argsPath)
-	if err != nil {
-		t.Fatal(err)
-	}
 	executablePath, err := os.Executable()
 	if err != nil {
 		t.Fatal(err)
 	}
-	got := strings.Split(strings.TrimSpace(string(data)), "\n")
-	want := []string{
-		"display-popup", "-B", "-E", "-w", popupWidth, "-h", popupHeight,
-		"-e", originSessionEnv + "=work", executablePath, "--theme", "default",
+	tests := []struct {
+		version   string   // what the fake tmux answers to -V
+		styleArgs []string // extra display-popup args between -h and -e
+	}{
+		{version: "3.8", styleArgs: []string{"-s", "bg=terminal"}},
+		{version: "3.7"},
 	}
-	if strings.Join(got, "\x00") != strings.Join(want, "\x00") {
-		t.Errorf("popup process args = %q, want %q", got, want)
+	for _, tt := range tests {
+		t.Run("tmux "+tt.version, func(t *testing.T) {
+			dir := t.TempDir()
+			argsPath := filepath.Join(dir, "args")
+			fakeTmux := filepath.Join(dir, "tmux")
+			script := `#!/bin/sh
+if [ "$1" = "-V" ]; then
+	printf 'tmux %s\n' "$TMUX_PEEKER_TEST_VERSION"
+	exit 0
+fi
+printf '%s\n' "$@" > "$TMUX_PEEKER_TEST_ARGS"
+`
+			if err := os.WriteFile(fakeTmux, []byte(script), 0o755); err != nil {
+				t.Fatal(err)
+			}
+			t.Setenv("PATH", dir+string(os.PathListSeparator)+os.Getenv("PATH"))
+			t.Setenv("TMUX", filepath.Join(dir, "socket")+",1,0")
+			t.Setenv(originSessionEnv, "work")
+			t.Setenv("TMUX_PEEKER_TEST_ARGS", argsPath)
+			t.Setenv("TMUX_PEEKER_TEST_VERSION", tt.version)
+
+			if err := OpenPopup("--theme", "default"); err != nil {
+				t.Fatalf("OpenPopup() error = %v", err)
+			}
+			data, err := os.ReadFile(argsPath)
+			if err != nil {
+				t.Fatal(err)
+			}
+			got := strings.Split(strings.TrimSpace(string(data)), "\n")
+			want := []string{
+				"display-popup", "-B", "-E", "-w", popupWidth, "-h", popupHeight,
+			}
+			want = append(want, tt.styleArgs...)
+			want = append(want, "-e", originSessionEnv+"=work", executablePath, "--theme", "default")
+			if strings.Join(got, "\x00") != strings.Join(want, "\x00") {
+				t.Errorf("popup process args = %q, want %q", got, want)
+			}
+		})
 	}
 }
 
