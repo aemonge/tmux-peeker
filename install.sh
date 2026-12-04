@@ -4,6 +4,13 @@ set -euo pipefail
 REPO="aemonge/tmux-peeker"
 BINARY="tmux-peeker"
 INSTALL_DIR="/usr/local/bin"
+
+# Directory of this script when run as a file ("./install.sh"); empty when piped
+# (`curl | bash` leaves BASH_SOURCE unset). Used to detect a source checkout.
+SOURCE_DIR=""
+if [ -n "${BASH_SOURCE[0]:-}" ]; then
+    SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)" || SOURCE_DIR=""
+fi
 # Parse flags
 for arg in "$@"; do
     case "$arg" in
@@ -64,24 +71,80 @@ latest_version() {
         | sed -E 's/.*"([^"]+)".*/\1/'
 }
 
+# Where `go install` puts binaries. The source build targets the same directory
+# so it replaces a previous `go install` copy in place.
+go_bin_dir() {
+    local gobin
+    gobin="$(go env GOBIN)"
+    [ -z "$gobin" ] && gobin="$(go env GOPATH)/bin"
+    printf '%s\n' "$gobin"
+}
+
+# True when this script lives inside a clone of the repository.
+in_source_checkout() {
+    [ -n "$SOURCE_DIR" ] \
+        && [ -f "${SOURCE_DIR}/go.mod" ] \
+        && grep -q "^module github.com/${REPO}\$" "${SOURCE_DIR}/go.mod"
+}
+
+# Prints what the installed binary reports about itself, never an assumption.
+report_installed() {
+    local path="$1" version
+    version="$("$path" --version 2>/dev/null || echo "${BINARY} unknown")"
+    ok "${version} installed to ${path}"
+}
+
 # --- Steps ---
+
+# The clone's version when `git describe` yields a single clean token, "dev"
+# otherwise — mirrors tmux-peeker.tmux's clone_version so no stray output can
+# reach the linker through -X.
+source_version() {
+    local v
+    v="$(git -C "$SOURCE_DIR" describe --tags --always --dirty 2>/dev/null || true)"
+    case "$v" in
+        *[!A-Za-z0-9._-]*|"") echo dev ;;
+        *) printf '%s\n' "$v" ;;
+    esac
+}
+
+install_from_source() {
+    local version target
+    version="$(source_version)"
+    target="$(go_bin_dir)/${BINARY}"
+    info "Source checkout detected: building ${BINARY} ${version} from ${SOURCE_DIR} (working tree, not the latest release)"
+    mkdir -p "$(dirname "$target")"
+    (cd "$SOURCE_DIR" && go build -ldflags "-s -w -X main.version=${version}" \
+        -o "$target" ./cmd/"${BINARY}")
+    report_installed "$target"
+}
 
 install_binary() {
     info "Installing ${BINARY}..."
 
+    # Inside a clone, install the working tree: `go install @latest` fetches the
+    # latest release and would silently shadow unreleased local fixes.
+    if command -v go &>/dev/null && in_source_checkout; then
+        install_from_source
+        return
+    fi
+
     # Try go install first
     if command -v go &>/dev/null; then
         if ask "  Go detected. Use 'go install'?"; then
-            go install "github.com/${REPO}/cmd/${BINARY}@latest"
-            if command -v "${BINARY}" &>/dev/null; then
-                ok "${BINARY} installed via go install"
+            local module="github.com/${REPO}" version gobin
+            # Stamp the resolved release so `--version` never reports "dev".
+            version="$(go list -m -f '{{.Version}}' "${module}@latest" 2>/dev/null || true)"
+            if [ -n "$version" ]; then
+                go install -ldflags "-X main.version=${version}" "${module}/cmd/${BINARY}@${version}"
             else
+                go install "${module}/cmd/${BINARY}@latest"
+            fi
+            gobin="$(go_bin_dir)"
+            report_installed "${gobin}/${BINARY}"
+            if ! command -v "${BINARY}" &>/dev/null; then
                 # go install succeeded but the binary isn't on PATH.
                 # This is common when GOPATH/bin (or GOBIN) is not in PATH.
-                local gobin
-                gobin="$(go env GOBIN)"
-                [ -z "$gobin" ] && gobin="$(go env GOPATH)/bin"
-                ok "${BINARY} installed to ${gobin}/${BINARY}"
                 warn "${gobin} is not on your PATH"
                 warn "  Add this to your shell config (e.g. ~/.zshrc or ~/.bashrc):"
                 warn "  export PATH=\"${gobin}:\$PATH\""
@@ -109,12 +172,12 @@ install_binary() {
     # Determine install path
     if [ -w "$INSTALL_DIR" ]; then
         install -m 755 "${tmp}/${BINARY}" "${INSTALL_DIR}/${BINARY}"
-        ok "${BINARY} installed to ${INSTALL_DIR}/${BINARY}"
+        report_installed "${INSTALL_DIR}/${BINARY}"
     else
         local local_bin="${HOME}/.local/bin"
         mkdir -p "$local_bin"
         install -m 755 "${tmp}/${BINARY}" "${local_bin}/${BINARY}"
-        ok "${BINARY} installed to ${local_bin}/${BINARY}"
+        report_installed "${local_bin}/${BINARY}"
         if ! echo "$PATH" | grep -q "$local_bin"; then
             warn "Add ${local_bin} to your PATH"
         fi

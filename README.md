@@ -50,7 +50,7 @@ Installer:
 curl -fsSL https://raw.githubusercontent.com/aemonge/tmux-peeker/main/install.sh | bash
 ```
 
-The installer downloads a release binary (falling back to `go install`) and offers the `prefix + m` popup binding.
+The installer downloads a release binary (falling back to `go install`) and offers the `prefix + m` popup binding. Run from inside a clone (`./install.sh`), it builds and installs the working tree instead, so local fixes are never shadowed by the latest release.
 
 With Go 1.24.2+:
 

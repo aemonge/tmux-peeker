@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Popup on tmux 3.8+ no longer inherits the opaque default `popup-style` background: `display-popup` now passes `-s bg=terminal` (gated at 3.8), so the canvas stays the terminal background instead of turning grey.
+- `install.sh` run from inside a clone (`./install.sh`) now builds the version-stamped working tree instead of `go install …@latest`, which silently installed the latest release over unreleased local fixes. Every install path now reports the installed path and the binary's own `--version`, and the `go install` path stamps the resolved release version instead of leaving it at `dev`.
 
 ## [0.2.0] - 2026-09-30
 
