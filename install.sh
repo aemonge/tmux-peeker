@@ -65,7 +65,7 @@ detect_platform() {
 }
 
 latest_version() {
-    curl -fsSL "https://api.github.com/repos/${REPO}/releases/latest" \
+    curl -fsSL --max-time 15 "https://api.github.com/repos/${REPO}/releases/latest" \
         | grep '"tag_name"' \
         | head -1 \
         | sed -E 's/.*"([^"]+)".*/\1/'
@@ -134,7 +134,12 @@ install_binary() {
         if ask "  Go detected. Use 'go install'?"; then
             local module="github.com/${REPO}" version gobin
             # Stamp the resolved release so `--version` never reports "dev".
-            version="$(go list -m -f '{{.Version}}' "${module}@latest" 2>/dev/null || true)"
+            # GitHub's release is the source of truth: the Go proxy's @latest can
+            # lag a fresh tag by minutes, while @<version> is served on demand.
+            version="$(latest_version 2>/dev/null || true)"
+            if [ -z "$version" ]; then
+                version="$(go list -m -f '{{.Version}}' "${module}@latest" 2>/dev/null || true)"
+            fi
             if [ -n "$version" ]; then
                 go install -ldflags "-X main.version=${version}" "${module}/cmd/${BINARY}@${version}"
             else

@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- `install.sh`'s `go install` path now takes the latest version from the GitHub release instead of the Go proxy's `@latest`, which can lag a fresh tag by minutes and reinstalled the previous release right after a release was published; the proxy is only consulted when GitHub cannot be reached.
+
 ## [0.2.1] - 2026-12-04
 
 ### Fixed
