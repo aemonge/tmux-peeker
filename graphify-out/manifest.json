@@ -1,0 +1,386 @@
+{
+  ".github/workflows/ci.yml": {
+    "mtime": 1796373208.355992,
+    "seen": 1796378336.1802883,
+    "ast_hash": "04801803f882562d0c678e8ee59229b9",
+    "semantic_hash": ""
+  },
+  ".github/workflows/release.yml": {
+    "mtime": 1796373208.356137,
+    "seen": 1796378336.1803064,
+    "ast_hash": "a1749b9e494a5e62461c610acb2d4563",
+    "semantic_hash": ""
+  },
+  ".goreleaser.yml": {
+    "mtime": 1796373208.356137,
+    "seen": 1796378336.1803148,
+    "ast_hash": "94975a769bb403a318c6cd29bc7d341a",
+    "semantic_hash": ""
+  },
+  "cmd/tmux-peeker/main.go": {
+    "mtime": 1796373208.3714602,
+    "seen": 1796378336.1803193,
+    "ast_hash": "e6c8f102e2ebe989861f249f17c91085",
+    "semantic_hash": ""
+  },
+  "cmd/tmux-peeker/main_test.go": {
+    "mtime": 1796373208.3716075,
+    "seen": 1796378336.1803226,
+    "ast_hash": "77a49094b6ece087212478dbe9219a79",
+    "semantic_hash": ""
+  },
+  "config/config.go": {
+    "mtime": 1796373208.3716075,
+    "seen": 1796378336.1803257,
+    "ast_hash": "6c676df617ebf72f175bf687ac92c8dd",
+    "semantic_hash": ""
+  },
+  "config/config_test.go": {
+    "mtime": 1796373208.3717592,
+    "seen": 1796378336.1803286,
+    "ast_hash": "1a2d2f5b8a132cc20bea8b9972e14148",
+    "semantic_hash": ""
+  },
+  "go.mod": {
+    "mtime": 1796373208.3717592,
+    "seen": 1796378336.1803312,
+    "ast_hash": "d105779f0ed0d30546509fc69c444f8f",
+    "semantic_hash": ""
+  },
+  "install.sh": {
+    "mtime": 1796378041.5602057,
+    "seen": 1796378336.1803336,
+    "ast_hash": "e8f6643ea677f28744a01128d63dba52",
+    "semantic_hash": ""
+  },
+  "scripts/test-fixture.sh": {
+    "mtime": 1796373208.3717592,
+    "seen": 1796378336.1803362,
+    "ast_hash": "b478376f94f41b3a0c9b909210cf71f1",
+    "semantic_hash": ""
+  },
+  "theme/default.json": {
+    "mtime": 1796373208.3717592,
+    "seen": 1796378336.1803396,
+    "ast_hash": "d77d3ce8be93e9844c170c75efb80c2a",
+    "semantic_hash": ""
+  },
+  "theme/solarized-gruvbox.json": {
+    "mtime": 1796373208.3722463,
+    "seen": 1796378336.1803422,
+    "ast_hash": "9f49c0b553fffe3f5c4cb4914a023b19",
+    "semantic_hash": ""
+  },
+  "theme/theme.go": {
+    "mtime": 1796373208.3722463,
+    "seen": 1796378336.180345,
+    "ast_hash": "8f6738d26a60630369e003870cdf19c4",
+    "semantic_hash": ""
+  },
+  "theme/theme_test.go": {
+    "mtime": 1796373208.3722463,
+    "seen": 1796378336.1803477,
+    "ast_hash": "1228444f9373e5c0fb0a973f83a82a81",
+    "semantic_hash": ""
+  },
+  "tmux/capture.go": {
+    "mtime": 1796373208.3722463,
+    "seen": 1796378336.18035,
+    "ast_hash": "4a7a5d0b8da41f4d333e31ae7b96b03e",
+    "semantic_hash": ""
+  },
+  "tmux/capture_test.go": {
+    "mtime": 1796373208.37252,
+    "seen": 1796378336.1803524,
+    "ast_hash": "4a899b708bba1ba8201cc56e6f10647b",
+    "semantic_hash": ""
+  },
+  "tmux/git.go": {
+    "mtime": 1796373208.37252,
+    "seen": 1796378336.180355,
+    "ast_hash": "0b239743275a24701fb0ae958875f417",
+    "semantic_hash": ""
+  },
+  "tmux/git_test.go": {
+    "mtime": 1796373208.37252,
+    "seen": 1796378336.1803577,
+    "ast_hash": "b7ee49ae28f387f817901bcc62c21e74",
+    "semantic_hash": ""
+  },
+  "tmux/popup.go": {
+    "mtime": 1796373208.37252,
+    "seen": 1796378336.18036,
+    "ast_hash": "bde35595045340e52048ecce032b33f6",
+    "semantic_hash": ""
+  },
+  "tmux/popup_test.go": {
+    "mtime": 1796373208.37252,
+    "seen": 1796378336.180363,
+    "ast_hash": "d422122cb3ed1acd23f4d13dd5b98975",
+    "semantic_hash": ""
+  },
+  "tmux/runner.go": {
+    "mtime": 1796373208.37252,
+    "seen": 1796378336.1803658,
+    "ast_hash": "5b6fbf3538aca11d47c04920cf19d389",
+    "semantic_hash": ""
+  },
+  "tmux/runner_test.go": {
+    "mtime": 1796373208.37252,
+    "seen": 1796378336.180368,
+    "ast_hash": "ca8df5bb118183747a2b6f2a391b4a9b",
+    "semantic_hash": ""
+  },
+  "tmux/session.go": {
+    "mtime": 1796373208.37252,
+    "seen": 1796378336.1803713,
+    "ast_hash": "6b467c568f46a19f8e8f460c40d6455d",
+    "semantic_hash": ""
+  },
+  "tmux/session_test.go": {
+    "mtime": 1796373208.37252,
+    "seen": 1796378336.1803737,
+    "ast_hash": "5d01bcf4a55a0158c32f9456fd74ae76",
+    "semantic_hash": ""
+  },
+  "tmux/types.go": {
+    "mtime": 1796373208.37252,
+    "seen": 1796378336.180376,
+    "ast_hash": "a84203a0b428b97289fc057a46124c77",
+    "semantic_hash": ""
+  },
+  "tmux/window.go": {
+    "mtime": 1796373208.37252,
+    "seen": 1796378336.1803784,
+    "ast_hash": "66dddbffcbcdd7bce2537e6b9a1ef65a",
+    "semantic_hash": ""
+  },
+  "tmux/window_test.go": {
+    "mtime": 1796373208.37252,
+    "seen": 1796378336.1803806,
+    "ast_hash": "aacaa44902a309b89fd037c5f099fd2b",
+    "semantic_hash": ""
+  },
+  "ui/app.go": {
+    "mtime": 1796373208.37252,
+    "seen": 1796378336.1803832,
+    "ast_hash": "35af24cc06df824ee05e97bea78b4d83",
+    "semantic_hash": ""
+  },
+  "ui/app_keybindings_test.go": {
+    "mtime": 1796373208.3727865,
+    "seen": 1796378336.1803856,
+    "ast_hash": "120cb42d3b3effda62ab2aa63facecb5",
+    "semantic_hash": ""
+  },
+  "ui/app_kill_test.go": {
+    "mtime": 1796373208.3727865,
+    "seen": 1796378336.1803882,
+    "ast_hash": "0bb252979c18570b92043b3880f75332",
+    "semantic_hash": ""
+  },
+  "ui/app_move_test.go": {
+    "mtime": 1796373208.3727865,
+    "seen": 1796378336.1803906,
+    "ast_hash": "fde43003994ed3eb7b6216de888ec1ae",
+    "semantic_hash": ""
+  },
+  "ui/confirm.go": {
+    "mtime": 1796373208.3727865,
+    "seen": 1796378336.180393,
+    "ast_hash": "93454fff7bb986b2c3733307b36ca92f",
+    "semantic_hash": ""
+  },
+  "ui/create.go": {
+    "mtime": 1796373208.3727865,
+    "seen": 1796378336.1803956,
+    "ast_hash": "41a164b38b6376ad6e53b07781069fd0",
+    "semantic_hash": ""
+  },
+  "ui/filter.go": {
+    "mtime": 1796373208.3727865,
+    "seen": 1796378336.1803977,
+    "ast_hash": "4568dc607604c261b3f6ffa44e5e46bd",
+    "semantic_hash": ""
+  },
+  "ui/interactive.go": {
+    "mtime": 1796373208.3727865,
+    "seen": 1796378336.1804006,
+    "ast_hash": "54d46f570cd26b87bc46ce8a9b6110e9",
+    "semantic_hash": ""
+  },
+  "ui/interactive_test.go": {
+    "mtime": 1796373208.3727865,
+    "seen": 1796378336.180403,
+    "ast_hash": "aa38cd87604eec65bdd91149435db675",
+    "semantic_hash": ""
+  },
+  "ui/keymap.go": {
+    "mtime": 1796373208.3727865,
+    "seen": 1796378336.1804059,
+    "ast_hash": "e7ade79f0f60e03f574d55e5d77f9deb",
+    "semantic_hash": ""
+  },
+  "ui/keymap_test.go": {
+    "mtime": 1796373208.3727865,
+    "seen": 1796378336.180408,
+    "ast_hash": "b11e3a6cb5edc11dea2066e5919c88ae",
+    "semantic_hash": ""
+  },
+  "ui/layout.go": {
+    "mtime": 1796373208.3727865,
+    "seen": 1796378336.1804104,
+    "ast_hash": "43f6f7b070275935645244c4e827695a",
+    "semantic_hash": ""
+  },
+  "ui/layout_test.go": {
+    "mtime": 1796373208.3727865,
+    "seen": 1796378336.1804128,
+    "ast_hash": "42250e055dd2827f4a4936ddaf46e1c4",
+    "semantic_hash": ""
+  },
+  "ui/list.go": {
+    "mtime": 1796373208.3737864,
+    "seen": 1796378336.1804152,
+    "ast_hash": "909e57f16c4a9d16c3a8446682fb5172",
+    "semantic_hash": ""
+  },
+  "ui/move.go": {
+    "mtime": 1796373208.3737864,
+    "seen": 1796378336.1804178,
+    "ast_hash": "e793f077321b7db1e83a3693d739247c",
+    "semantic_hash": ""
+  },
+  "ui/move_test.go": {
+    "mtime": 1796373208.3737864,
+    "seen": 1796378336.1804202,
+    "ast_hash": "bbf75ed26c10e634545561b9e0c6ffc8",
+    "semantic_hash": ""
+  },
+  "ui/preview.go": {
+    "mtime": 1796373208.3737864,
+    "seen": 1796378336.1804237,
+    "ast_hash": "2b238326b33e05882fa05302390546f7",
+    "semantic_hash": ""
+  },
+  "ui/preview_test.go": {
+    "mtime": 1796373208.3737864,
+    "seen": 1796378336.180426,
+    "ast_hash": "0bd4e880bd92db38fac028d1347a7091",
+    "semantic_hash": ""
+  },
+  "ui/rename.go": {
+    "mtime": 1796373208.3737864,
+    "seen": 1796378336.1804283,
+    "ast_hash": "1f05619d2aad170fbf859881355c5e0c",
+    "semantic_hash": ""
+  },
+  "ui/rules.go": {
+    "mtime": 1796373208.3737864,
+    "seen": 1796378336.180431,
+    "ast_hash": "5c0b870513a11ee536fad9c109b57292",
+    "semantic_hash": ""
+  },
+  "ui/rules_test.go": {
+    "mtime": 1796373208.3737864,
+    "seen": 1796378336.180433,
+    "ast_hash": "40584e57d637e4cfe8906b0c85a9e6cc",
+    "semantic_hash": ""
+  },
+  "ui/styles.go": {
+    "mtime": 1796373208.3737864,
+    "seen": 1796378336.1804357,
+    "ast_hash": "039627f5d3f76ef37633193c9f31be46",
+    "semantic_hash": ""
+  },
+  "ui/styles_test.go": {
+    "mtime": 1796373208.3737864,
+    "seen": 1796378336.180438,
+    "ast_hash": "8ce5e8013763d4a06930d8b31d0711a4",
+    "semantic_hash": ""
+  },
+  "ui/switcher.go": {
+    "mtime": 1796373208.3737864,
+    "seen": 1796378336.18044,
+    "ast_hash": "81ae5738dec9296c36d790681735ab5e",
+    "semantic_hash": ""
+  },
+  "ui/switcher_test.go": {
+    "mtime": 1796373208.3737864,
+    "seen": 1796378336.1804426,
+    "ast_hash": "c4b3fbfcd26d20bc13f4ba962b52bbb2",
+    "semantic_hash": ""
+  },
+  "ui/target.go": {
+    "mtime": 1796373208.3737864,
+    "seen": 1796378336.180445,
+    "ast_hash": "6e64745ecfe53bfe1a97cd474486d6ef",
+    "semantic_hash": ""
+  },
+  "ui/tree.go": {
+    "mtime": 1796373208.3737864,
+    "seen": 1796378336.1804473,
+    "ast_hash": "e7286cc05d64bce7df84189bfe1e068b",
+    "semantic_hash": ""
+  },
+  "ui/tree_test.go": {
+    "mtime": 1796373208.3737864,
+    "seen": 1796378336.1804497,
+    "ast_hash": "3ab7381b49f75292355fc37d818faa1e",
+    "semantic_hash": ""
+  },
+  ".github/ISSUE_TEMPLATE/bug_report.md": {
+    "mtime": 1796373208.3558233,
+    "seen": 1796378336.1804523,
+    "ast_hash": "b874656c79daefaa76c1abdf3011a8d2",
+    "semantic_hash": ""
+  },
+  ".github/ISSUE_TEMPLATE/feature_request.md": {
+    "mtime": 1796373208.355992,
+    "seen": 1796378336.180455,
+    "ast_hash": "00cd22477159662caf77b220f413b2a2",
+    "semantic_hash": ""
+  },
+  ".github/pull_request_template.md": {
+    "mtime": 1796373208.355992,
+    "seen": 1796378336.180458,
+    "ast_hash": "643ffae762618d80c2f016303f918773",
+    "semantic_hash": ""
+  },
+  "CHANGELOG.md": {
+    "mtime": 1796378093.3255155,
+    "seen": 1796378336.1804602,
+    "ast_hash": "d08de9a0451d0e966fac47e6ac938a76",
+    "semantic_hash": ""
+  },
+  "CODE_OF_CONDUCT.md": {
+    "mtime": 1796373208.356137,
+    "seen": 1796378336.1804626,
+    "ast_hash": "2e8cdb83ba7d36a6df451c477e1ee9e7",
+    "semantic_hash": ""
+  },
+  "CONTRIBUTING.md": {
+    "mtime": 1796373208.356137,
+    "seen": 1796378336.1804655,
+    "ast_hash": "7bd119b2294bc3ec46341c8a3b46f1a3",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1796375983.147714,
+    "seen": 1796378336.1804676,
+    "ast_hash": "182b462cf4cdd7633ce0ed755beba2b7",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-12-04-installer-source-aware-install.md": {
+    "mtime": 1796377488.1749735,
+    "seen": 1796378336.1804702,
+    "ast_hash": "54382bb8d2f5284a984e968d35a2c8cc",
+    "semantic_hash": ""
+  },
+  "assets/demo.gif": {
+    "mtime": 1796373208.3697865,
+    "seen": 1796378336.1804726,
+    "ast_hash": "9f794d945282db5fb3c03d746536a0f5",
+    "semantic_hash": ""
+  }
+}
